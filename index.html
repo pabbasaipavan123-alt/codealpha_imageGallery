@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="style.css">
+<title>Responsive Image Gallery with Lightbox & Filters</title>
+
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>My Image Gallery</h1>
+      <div class="controls">
+        <div class="filter-group" role="toolbar" aria-label="Filter images">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="nature">Nature</button>
+          <button class="filter-btn" data-filter="city">City</button>
+          <button class="filter-btn" data-filter="people">People</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="gallery" id="gallery">
+        <!-- each card needs data-index (optional) and data-category -->
+        <!-- replace the src with your images -->
+        <div class="card" data-category="nature" data-index="0">
+          <img src="https://picsum.photos/id/1018/1200/800" alt="Nature 1">
+          <div class="label">Nature</div>
+        </div>
+
+        <div class="card" data-category="city" data-index="1">
+          <img src="https://picsum.photos/id/1011/1200/800" alt="City 1">
+          <div class="label">City</div>
+        </div>
+
+        <div class="card" data-category="people" data-index="2">
+          <img src="https://picsum.photos/id/1005/1200/800" alt="People 1">
+          <div class="label">People</div>
+        </div>
+
+        <div class="card" data-category="nature" data-index="3">
+          <img src="https://picsum.photos/id/1025/1200/800" alt="Nature 2">
+          <div class="label">Nature</div>
+        </div>
+
+        <div class="card" data-category="city" data-index="4">
+          <img src="https://picsum.photos/id/1031/1200/800" alt="City 2">
+          <div class="label">City</div>
+        </div>
+
+        <div class="card" data-category="people" data-index="5">
+          <img src="https://picsum.photos/id/1001/1200/800" alt="People 2">
+          <div class="label">People</div>
+        </div>
+
+        <!-- add more cards similarly -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="nav-arrows">
+      <button class="arrow" id="prev" aria-label="Previous image">&#9664;</button>
+      <button class="arrow" id="next" aria-label="Next image">&#9654;</button>
+    </div>
+
+    <div class="lb-inner fade-in" role="dialog" aria-modal="true" aria-label="Image view">
+      <div class="lb-img-wrap">
+        <img class="lb-img" id="lbImg" src="" alt="">
+      </div>
+      <div class="lb-meta">
+        <button class="btn" id="close">Close</button>
+        <div class="chip" id="lbLabel">Label</div>
+      </div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

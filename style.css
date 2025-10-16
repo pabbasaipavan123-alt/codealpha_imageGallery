@@ -1,0 +1,84 @@
+
+
+  :root{
+    --gap: 12px;
+    --bg: #0f1724;
+    --card: #0b1220;
+    --accent: #7dd3fc;
+  }
+
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial;background:linear-gradient(180deg,#071126 0%, #0b1320 100%); color:#e6eef8;}
+  .wrap{max-width:1200px;margin:32px auto;padding:16px;}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  header h1{font-size:1.15rem;margin:0;font-weight:600}
+  .controls{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* filter buttons */
+  .filter-btn{
+    background:transparent;border:1px solid rgba(255,255,255,0.08);padding:6px 10px;border-radius:10px;color:inherit;cursor:pointer;backdrop-filter: blur(4px);
+    transition:transform .18s ease, .18s ease,border-color .18s;
+  }
+  .filter-btn.active{background:rgba(125,211,252,0.12);border-color:rgba(125,211,252,0.35);transform:translateY(-2px)}
+
+  /* grid */
+  .gallery{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:var(--gap);
+  }
+
+  .card{
+    position:relative;
+    overflow:hidden;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+    box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+    cursor:pointer;
+    transform:translateZ(0);
+  }
+
+  .card img{
+    display:block;width:100%;height:100%;object-fit:cover;
+    transition:transform .5s cubic-bezier(.2,.9,.2,1), filter .35s;
+    will-change:transform, filter;
+  }
+  .card:hover img{ transform:scale(1.06); filter:brightness(.95) saturate(1.02); }
+
+  /* overlay label */
+  .label{
+    position:absolute;left:10px;bottom:10px;padding:6px 9px;border-radius:8px;font-size:.8rem;background:rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+  }
+
+  /* lightbox */
+  .lightbox{
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:1200;
+    background:rgba(2,6,23,0.72);padding:16px;
+  }
+  .lightbox.open{display:flex}
+  .lb-inner{max-width:1100px;width:100%;max-height:90vh;display:flex;align-items:center;gap:12px;}
+  .lb-img-wrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:#071425;padding:8px}
+  .lb-img{max-width:100%;max-height:84vh;object-fit:contain;transition:transform .3s ease,opacity .2s}
+  .lb-meta{width:90px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+
+  .btn{
+    background:transparent;border:1px solid rgba(255,255,255,0.08);color:inherit;padding:8px;border-radius:10px;cursor:pointer;
+    transition:transform .15s ease, .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .nav-arrows{position:absolute;top:50%;left:12px;right:12px;pointer-events:none;display:flex;justify-content:space-between;z-index:1300}
+  .arrow{pointer-events:auto;background:rgba(0,0,0,0.4);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;color:#fff;font-size:20px;backdrop-filter:blur(4px)}
+
+  /* small screen tweaks */
+  @media (max-width:700px){
+    .lb-meta{display:none}
+    .gallery{grid-template-columns: repeat(auto-fit, minmax(150px,1fr))}
+  }
+
+  /* fade + transition */
+  .fade-in{animation:fadeIn .18s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none}}
+
+  /* simple filter chips to show active state (for hover/active) */
+  .chip{padding:4px 8px;border-radius:999px;font-size:.85rem;border:1px solid rgba(255,255,255,0.04)}
